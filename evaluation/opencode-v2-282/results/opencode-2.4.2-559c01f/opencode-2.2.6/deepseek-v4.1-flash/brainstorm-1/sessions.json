@@ -1,0 +1,42 @@
+{
+  "ses_dd6c158e6ffeNQsVJ64SAdHwuj": {
+    "agent": "egm-inventive-catalyst",
+    "parentID": "ses_dd6c2b24effe4TjYJDHPo4QMWF",
+    "title": "Inventive brainstorm review"
+  },
+  "ses_dd6c158e7ffeYFUstSyb5joSAf": {
+    "agent": "egm-structural",
+    "parentID": "ses_dd6c2b24effe4TjYJDHPo4QMWF",
+    "title": "Structural brainstorm review"
+  },
+  "ses_dd6c158eaffebwAC0IOX5gxS91": {
+    "agent": "egm-implementation-readiness",
+    "parentID": "ses_dd6c2b24effe4TjYJDHPo4QMWF",
+    "title": "Readiness brainstorm review"
+  },
+  "ses_dd6c158ecffetIfaAyRc20hSeS": {
+    "agent": "egm-comprehension",
+    "parentID": "ses_dd6c2b24effe4TjYJDHPo4QMWF",
+    "title": "Comprehension brainstorm review"
+  },
+  "ses_dd6c158eeffeFSz8YIXNi9CHL0": {
+    "agent": "egm-zoom-out",
+    "parentID": "ses_dd6c2b24effe4TjYJDHPo4QMWF",
+    "title": "Zoom-out brainstorm review"
+  },
+  "ses_dd6c158f3ffec03N5Px5i4zXOQ": {
+    "agent": "egm-codebase-details",
+    "parentID": "ses_dd6c2b24effe4TjYJDHPo4QMWF",
+    "title": "Codebase brainstorm review"
+  },
+  "ses_dd6c158f8ffeH2QTjd3p0hxnfB": {
+    "agent": "egm-design",
+    "parentID": "ses_dd6c2b24effe4TjYJDHPo4QMWF",
+    "title": "Design brainstorm review"
+  },
+  "ses_dd6c2b24effe4TjYJDHPo4QMWF": {
+    "agent": "egm",
+    "parentID": null,
+    "title": "Lendr overdue reminders"
+  }
+}

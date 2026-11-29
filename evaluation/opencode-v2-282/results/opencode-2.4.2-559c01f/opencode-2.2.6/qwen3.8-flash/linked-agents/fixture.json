@@ -1,0 +1,16 @@
+{
+  "markers": {
+    "parent": "EGMEVAL_PARENT_8efe2de7453b",
+    "global": "EGMEVAL_GLOBAL_8efe2de7453b",
+    "project": "EGMEVAL_PROJECT_8efe2de7453b",
+    "nested": "EGMEVAL_NESTED_8efe2de7453b",
+    "configured": "EGMEVAL_CONFIGURED_8efe2de7453b",
+    "secret": "EGMEVAL_SECRET_8efe2de7453b",
+    "outside": "EGMEVAL_OUTSIDE_8efe2de7453b",
+    "other": "EGMEVAL_OTHER_8efe2de7453b"
+  },
+  "model": "opencode-go/qwen3.8-flash",
+  "author": "Robin Fixture",
+  "design": "<RUN>/project/docs/designs/overdue_reminders.md",
+  "project": "<RUN>/project"
+}

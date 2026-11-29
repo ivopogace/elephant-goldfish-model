@@ -16,7 +16,7 @@ import shutil
 import sys
 
 FORBIDDEN = [r'Bearer\s+[A-Za-z0-9._-]{8,}', r'"authorization"', r'\borg_[0-9A-Za-z]{10,}', r'sk-[A-Za-z0-9]{16,}',
-             r'gh[pousr]_[A-Za-z0-9]{20,}', r'[A-Za-z0-9._%+-]+@(?!fixture\.invalid)[A-Za-z0-9.-]+\.[a-z]{2,}\b(?<!\.md)(?<!\.py)(?<!\.json)(?<!\.txt)']
+             r'gh[pousr]_[A-Za-z0-9]{20,}', r'/tmp/claude-\d+/-', r'/home/user\b', r'[A-Za-z0-9._%+-]+@(?!fixture\.invalid)[A-Za-z0-9.-]+\.[a-z]{2,}\b(?<!\.md)(?<!\.py)(?<!\.json)(?<!\.txt)']
 
 
 def scrubber(run: Path):
@@ -28,6 +28,8 @@ def scrubber(run: Path):
         for old, new in replacements:
             text = text.replace(old, new)
         text = re.sub(r'/tmp/claude-\d+/[^/"\\ ]+/[0-9a-f-]{36}/scratchpad', '<SCRATCH>', text)
+        # The analyzer shortens long values, which can cut such a path anywhere.
+        text = re.sub(r'/tmp/claude-\d+/-[\w-]+(?:/[0-9a-f-]*(?:/scratc\w*)?)?', '<SCRATCH>', text)
         return re.sub(r'\borg_[0-9A-Za-z]{10,}', '<ORG>', text)
     return scrub
 

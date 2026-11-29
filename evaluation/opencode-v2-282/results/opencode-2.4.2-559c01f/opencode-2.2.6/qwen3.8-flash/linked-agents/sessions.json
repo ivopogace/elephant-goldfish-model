@@ -1,0 +1,17 @@
+{
+  "ses_dd6bb9bc2ffeqXhyW3HXmDj9Pq": {
+    "agent": "egm-inventive-catalyst",
+    "parentID": "ses_dd6bd2988ffebxSQ8541aXWZ8L",
+    "title": "Contradiction review design"
+  },
+  "ses_dd6bbb34efferTiwbzdJeOfF2F": {
+    "agent": "egm-zoom-out",
+    "parentID": "ses_dd6bd2988ffebxSQ8541aXWZ8L",
+    "title": "Zoom out design review"
+  },
+  "ses_dd6bd2988ffebxSQ8541aXWZ8L": {
+    "agent": "egm",
+    "parentID": null,
+    "title": "Overdue reminders Stage 5 review"
+  }
+}

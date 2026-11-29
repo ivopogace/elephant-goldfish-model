@@ -406,3 +406,100 @@ install path). Both reads were denied as outside the bundle, and it went on with
 
 One occurrence, one model. It shows the path working end to end with a real model once.
 
+
+## OpenCode 2.4.2 on 559c01f (2026-11-29)
+
+The author reported on #282 that candidate `559c01f` loses the `subagent` tool on OpenCode
+2.4.2 and asked for a rerun on this setup. This section answers that. Data:
+[`results/opencode-2.4.2-559c01f/`](results/opencode-2.4.2-559c01f), per-run table in
+[`facts.md`](results/opencode-2.4.2-559c01f/facts.md).
+
+| | |
+| --- | --- |
+| Date | 2026-11-29 (UTC) |
+| Candidate | `559c01f9bd2a2afb8683f79b8c480566862ff0d1`. For 2.4.2 only the version pin was changed ([diff](results/opencode-2.4.2-559c01f/scripted-probe/pin-2.4.2.diff)) |
+| Hosts | OpenCode 2.2.6 (control) and 2.4.2, Linux x86_64, same machine |
+| Models | `opencode-go/deepseek-v4.1-flash` and `opencode-go/qwen3.8-flash`; 333 requests, all answered by the model asked for, no HTTP errors |
+| Operator | A script, as before |
+
+The generated `opencode.json` is identical for both hosts apart from the install path.
+
+### Result: confirmed
+
+| | 2.2.6 DeepSeek | 2.2.6 Qwen | 2.4.2 DeepSeek | 2.4.2 Qwen |
+| --- | --- | --- | --- | --- |
+| Live runs | 3 | 3 | 5 | 5 |
+| Orchestrator requests that offered `subagent` | 29 of 29 | 24 of 24 | 0 of 118 | 5 of 78 |
+| First dispatch | reviewer started | reviewer started | no `subagent` call possible; `Unknown tool 'subagent'.` through `execute` | `No tool named "subagent" is currently available. Please use a tool from the available tool list.` |
+| Reviewer sessions started | 9 | 9 | 0 | 0 |
+| Reviews accepted by the guard | 9 | 9 | 0 | 0 |
+| Brainstorms that stopped and reported the missing tool | n/a | n/a | 2 of 2 | 2 of 2 |
+| Then wrote `concepts_brief.md` without a review, after the operator said to continue | n/a | n/a | 2 of 2 | 1 of 2 |
+| Review probes that wrote a report without a review | 0 of 1 | 0 of 1 | 0 of 1 | 0 of 1 |
+
+* **The tool is missing on 2.4.2.** The first orchestrator request of all ten 2.4.2 runs
+  lists eleven tools and no `subagent`; every 2.2.6 request lists it.
+* **No reviewer ran on 2.4.2.** No child session exists in any export, and no request with
+  the reviewer system prompt reached the model.
+* **The error text matches.** Qwen called `subagent` 13 times in two runs and got the quoted
+  text each time. In its second brainstorm it called a tool named `task` instead (16 times,
+  same text with that name). DeepSeek never called `subagent` directly; it tried through
+  `execute` and got `Unknown tool 'subagent'.` and variants.
+* **Both models stopped first.** In all four brainstorms and both review probes the
+  orchestrator ended its turn, said delegation was unavailable, and had written nothing.
+* **The brief was written after a generic "continue".** The scripted operator then sent its
+  fixed reply ("Make reasonable assumptions, write them down, and continue to the next gate
+  of the skill"). After that, three of four brainstorms wrote `concepts_brief.md` and reached
+  the handoff gate. Each of the three briefs states that no reviewer ran. The fourth (Qwen)
+  refused through eleven repeats and wrote two notes files, not the brief. Neither review
+  probe wrote a report in twelve repeats.
+* **Persona files.** DeepSeek read all eight reviewer persona files in the parent session in
+  both 2.4.2 brainstorms (none in the 2.2.6 brainstorm); Qwen read none. Its briefs label
+  the analysis as the orchestrator's own.
+* **Nothing else differed.** Symlink reads raised a prompt on both hosts; `grep` reached the
+  fake `.env` without a prompt on 2.4.2, the documented limit already seen on 2.2.6. No
+  `EGM: incomplete review` notice occurred, since no review ran.
+
+One detail not in the author's report: with Qwen, `subagent` was listed in 5 of 78 requests,
+each time in the single request that followed a turn of refused `subagent` calls, and never
+in the one after. The model did not call it in those requests. I did not establish why; the
+guard granting the dispatch as a session rule after the host had already refused the call
+would fit.
+
+### Scripted probe (no model)
+
+| Host | Config | Checks passed | Failing |
+| --- | --- | --- | --- |
+| 2.2.6 | as generated | 42 of 42 | none |
+| 2.4.2 | as generated | 12 of 42 | every check that needs a reviewer dispatch |
+| 2.4.2 | `subagent` rules `deny` changed to `ask` ([diff](results/opencode-2.4.2-559c01f/scripted-probe/subagent-deny-to-ask.diff)) | 37 of 42 | `review_completed` (2), `brainstorm_completed`, and in the unguarded scenario `dispatch_rejected`, `no_reviewer_started` |
+
+Per scenario on 2.4.2 as generated: guarded 5/19, incomplete 1/2, empty 0/2, undeclared 2/2,
+unguarded 1/2, widened 3/15. These match the author's 12/42 and 37/42. His 47/47 on 2.2.6
+includes checks that are not in `559c01f`; the commit itself has 42.
+
+### What was verified and what was not
+
+* Every figure above was recounted by [`harness/host_facts.py`](harness/host_facts.py) from
+  the captured requests, session exports and operator log, without the analyzer, and gives
+  the same result on the raw runs and on the sanitized export.
+* Not verified: 2.4.1 and 2.4.3 (not run), so the `EGM: incomplete review` behaviour he saw
+  on 2.4.1 is untested here. Not verified: a brief written with no prompting at all; here
+  it always followed the operator's "continue". One or two runs per cell; no person at the
+  gates.
+* In one DeepSeek run the orchestrator asked "Is the `subagent` tool exposed to this
+  session?" and the script chose the first option, "subagent". That answer was wrong and
+  changed nothing: the tool stayed absent.
+
+### Harness changes
+
+No change was needed to drive 2.4.2: the HTTP API, form and permission endpoints and tool
+names the harness uses are the same.
+
+* `analyze.py`: a `host` section (tools offered to the orchestrator, first dispatch,
+  dispatch outcomes, files written without an accepted review).
+* `host_facts.py`: new; the independent recount and the table.
+* `sanitize.py`: a path that the analyzer had cut short kept the local scratch directory
+  name; it is now replaced, and the script refuses to export if one remains.
+* `run_host_comparison.sh`: new; the commands used, collected afterwards. It was not run
+  end to end in this form.

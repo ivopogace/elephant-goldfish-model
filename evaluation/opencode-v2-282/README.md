@@ -9,6 +9,8 @@ real model (LongCat 2.5 through OpenCode Go).
 * [`results/rerun-c72e2ef/`](results/rerun-c72e2ef) and
   [`results/rerun-c72e2ef-qwen/`](results/rerun-c72e2ef-qwen): the reruns on the author's fix
   commit with two models.
+* [`results/opencode-2.4.2-559c01f/`](results/opencode-2.4.2-559c01f): candidate `559c01f` on
+  OpenCode 2.4.2 against 2.2.6, with two models (`run_host_comparison.sh`).
 * [`results/limit-probes/`](results/limit-probes): probes of two limits the guide lists.
 * [`results/campaign-quick-c72e2ef/`](results/campaign-quick-c72e2ef): a short repeat of the probes
   made with `campaign.py --quick`.

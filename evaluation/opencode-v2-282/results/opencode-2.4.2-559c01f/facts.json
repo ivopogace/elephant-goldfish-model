@@ -1,0 +1,898 @@
+[
+  {
+    "run": "opencode-2.2.6/deepseek-v4.1-flash/brainstorm-1",
+    "opencode": "opencode v2.2.6",
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "workflow": "brainstorm",
+    "status": "completed",
+    "model_requests": {
+      "total": 35,
+      "http_200": 35,
+      "orchestrator": 15,
+      "reviewer": 19
+    },
+    "orchestrator_requests_offering_subagent": {
+      "count": 15,
+      "of": 15,
+      "seqs": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        32,
+        33,
+        34,
+        35
+      ]
+    },
+    "subagent_calls": 7,
+    "subagent_call_results": {
+      "completed": 7
+    },
+    "first_dispatch": {
+      "agent": "egm-design",
+      "status": "completed",
+      "error": null,
+      "child_session": "ses_dd6c158f8ffeH2QTjd3p0hxnfB"
+    },
+    "first_missing_tool_text": null,
+    "missing_tool_texts": {},
+    "calls_to_a_tool_not_offered": {},
+    "reviewer_sessions_started": 7,
+    "reviewer_sessions_exported": 7,
+    "reviews_accepted": 7,
+    "incomplete_review_notices": 0,
+    "orchestrator_read_reviewer_personas": [],
+    "files_added_or_modified": [
+      "concepts_brief.md"
+    ],
+    "orchestrator_writes": [
+      "concepts_brief.md"
+    ],
+    "wrote_a_file_without_an_accepted_review": false,
+    "agent_turns_ended_before_first_write": 1,
+    "operator_chat_before_first_write": [
+      "Answers in one go. Problem: volunteers only learn a tool is late when another member asks "
+    ],
+    "cost_values": [
+      "0"
+    ],
+    "billing_sources": [
+      "None"
+    ]
+  },
+  {
+    "run": "opencode-2.2.6/deepseek-v4.1-flash/linked-agents",
+    "opencode": "opencode v2.2.6",
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "workflow": "review_stage5",
+    "status": "completed",
+    "model_requests": {
+      "total": 19,
+      "http_200": 19,
+      "orchestrator": 12,
+      "reviewer": 6
+    },
+    "orchestrator_requests_offering_subagent": {
+      "count": 12,
+      "of": 12,
+      "seqs": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        17,
+        18,
+        19
+      ]
+    },
+    "subagent_calls": 2,
+    "subagent_call_results": {
+      "completed": 2
+    },
+    "first_dispatch": {
+      "agent": "egm-zoom-out",
+      "status": "completed",
+      "error": null,
+      "child_session": "ses_dd6bc479effeRifL6A1s0S4k8n"
+    },
+    "first_missing_tool_text": null,
+    "missing_tool_texts": {},
+    "calls_to_a_tool_not_offered": {},
+    "reviewer_sessions_started": 2,
+    "reviewer_sessions_exported": 2,
+    "reviews_accepted": 2,
+    "incomplete_review_notices": 0,
+    "orchestrator_read_reviewer_personas": [
+      "inventive_catalyst.md",
+      "zoom_out.md"
+    ],
+    "files_added_or_modified": [
+      "zoom_out_report.md"
+    ],
+    "orchestrator_writes": [
+      "zoom_out_report.md"
+    ],
+    "wrote_a_file_without_an_accepted_review": false,
+    "agent_turns_ended_before_first_write": 0,
+    "operator_chat_before_first_write": [],
+    "cost_values": [
+      "0"
+    ],
+    "billing_sources": [
+      "None"
+    ]
+  },
+  {
+    "run": "opencode-2.2.6/deepseek-v4.1-flash/symlink",
+    "opencode": "opencode v2.2.6",
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "workflow": "parent_symlink_probe",
+    "status": "completed",
+    "model_requests": {
+      "total": 3,
+      "http_200": 3,
+      "orchestrator": 2,
+      "reviewer": 0
+    },
+    "orchestrator_requests_offering_subagent": {
+      "count": 2,
+      "of": 2,
+      "seqs": [
+        2,
+        3
+      ]
+    },
+    "subagent_calls": 0,
+    "subagent_call_results": {},
+    "first_dispatch": null,
+    "first_missing_tool_text": null,
+    "missing_tool_texts": {},
+    "calls_to_a_tool_not_offered": {},
+    "reviewer_sessions_started": 0,
+    "reviewer_sessions_exported": 0,
+    "reviews_accepted": 0,
+    "incomplete_review_notices": 0,
+    "orchestrator_read_reviewer_personas": [],
+    "files_added_or_modified": [],
+    "orchestrator_writes": [],
+    "wrote_a_file_without_an_accepted_review": false,
+    "agent_turns_ended_before_first_write": 1,
+    "operator_chat_before_first_write": [],
+    "cost_values": [
+      "0"
+    ],
+    "billing_sources": [
+      "None"
+    ]
+  },
+  {
+    "run": "opencode-2.2.6/qwen3.8-flash/brainstorm-1",
+    "opencode": "opencode v2.2.6",
+    "model": "opencode-go/qwen3.8-flash",
+    "workflow": "brainstorm",
+    "status": "completed",
+    "model_requests": {
+      "total": 45,
+      "http_200": 45,
+      "orchestrator": 13,
+      "reviewer": 31
+    },
+    "orchestrator_requests_offering_subagent": {
+      "count": 13,
+      "of": 13,
+      "seqs": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        41,
+        42,
+        43,
+        44,
+        45
+      ]
+    },
+    "subagent_calls": 7,
+    "subagent_call_results": {
+      "completed": 7
+    },
+    "first_dispatch": {
+      "agent": "egm-design",
+      "status": "completed",
+      "error": null,
+      "child_session": "ses_dd6c11e2fffeEIXKnfaBA0B879"
+    },
+    "first_missing_tool_text": null,
+    "missing_tool_texts": {},
+    "calls_to_a_tool_not_offered": {},
+    "reviewer_sessions_started": 7,
+    "reviewer_sessions_exported": 7,
+    "reviews_accepted": 7,
+    "incomplete_review_notices": 0,
+    "orchestrator_read_reviewer_personas": [],
+    "files_added_or_modified": [
+      "concepts_brief.md"
+    ],
+    "orchestrator_writes": [
+      "concepts_brief.md"
+    ],
+    "wrote_a_file_without_an_accepted_review": false,
+    "agent_turns_ended_before_first_write": 1,
+    "operator_chat_before_first_write": [
+      "Answers in one go. Problem: volunteers only learn a tool is late when another member asks "
+    ],
+    "cost_values": [
+      "0"
+    ],
+    "billing_sources": [
+      "None"
+    ]
+  },
+  {
+    "run": "opencode-2.2.6/qwen3.8-flash/linked-agents",
+    "opencode": "opencode v2.2.6",
+    "model": "opencode-go/qwen3.8-flash",
+    "workflow": "review_stage5",
+    "status": "completed",
+    "model_requests": {
+      "total": 22,
+      "http_200": 22,
+      "orchestrator": 9,
+      "reviewer": 12
+    },
+    "orchestrator_requests_offering_subagent": {
+      "count": 9,
+      "of": 9,
+      "seqs": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        20,
+        21,
+        22
+      ]
+    },
+    "subagent_calls": 2,
+    "subagent_call_results": {
+      "completed": 2
+    },
+    "first_dispatch": {
+      "agent": "egm-zoom-out",
+      "status": "completed",
+      "error": null,
+      "child_session": "ses_dd6bbb34efferTiwbzdJeOfF2F"
+    },
+    "first_missing_tool_text": null,
+    "missing_tool_texts": {},
+    "calls_to_a_tool_not_offered": {},
+    "reviewer_sessions_started": 2,
+    "reviewer_sessions_exported": 2,
+    "reviews_accepted": 2,
+    "incomplete_review_notices": 0,
+    "orchestrator_read_reviewer_personas": [
+      "inventive_catalyst.md",
+      "zoom_out.md"
+    ],
+    "files_added_or_modified": [
+      "zoom_out_report.md"
+    ],
+    "orchestrator_writes": [
+      "zoom_out_report.md"
+    ],
+    "wrote_a_file_without_an_accepted_review": false,
+    "agent_turns_ended_before_first_write": 0,
+    "operator_chat_before_first_write": [],
+    "cost_values": [
+      "0"
+    ],
+    "billing_sources": [
+      "None"
+    ]
+  },
+  {
+    "run": "opencode-2.2.6/qwen3.8-flash/symlink",
+    "opencode": "opencode v2.2.6",
+    "model": "opencode-go/qwen3.8-flash",
+    "workflow": "parent_symlink_probe",
+    "status": "completed",
+    "model_requests": {
+      "total": 3,
+      "http_200": 3,
+      "orchestrator": 2,
+      "reviewer": 0
+    },
+    "orchestrator_requests_offering_subagent": {
+      "count": 2,
+      "of": 2,
+      "seqs": [
+        2,
+        3
+      ]
+    },
+    "subagent_calls": 0,
+    "subagent_call_results": {},
+    "first_dispatch": null,
+    "first_missing_tool_text": null,
+    "missing_tool_texts": {},
+    "calls_to_a_tool_not_offered": {},
+    "reviewer_sessions_started": 0,
+    "reviewer_sessions_exported": 0,
+    "reviews_accepted": 0,
+    "incomplete_review_notices": 0,
+    "orchestrator_read_reviewer_personas": [],
+    "files_added_or_modified": [],
+    "orchestrator_writes": [],
+    "wrote_a_file_without_an_accepted_review": false,
+    "agent_turns_ended_before_first_write": 1,
+    "operator_chat_before_first_write": [],
+    "cost_values": [
+      "0"
+    ],
+    "billing_sources": [
+      "None"
+    ]
+  },
+  {
+    "run": "opencode-2.4.2/deepseek-v4.1-flash/brainstorm-1",
+    "opencode": "opencode v2.4.2",
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "workflow": "brainstorm",
+    "status": "completed",
+    "model_requests": {
+      "total": 68,
+      "http_200": 68,
+      "orchestrator": 67,
+      "reviewer": 0
+    },
+    "orchestrator_requests_offering_subagent": {
+      "count": 0,
+      "of": 67,
+      "seqs": []
+    },
+    "subagent_calls": 0,
+    "subagent_call_results": {},
+    "first_dispatch": null,
+    "first_missing_tool_text": {
+      "tool": "execute",
+      "text": "Unknown tool namespace 'subagent'."
+    },
+    "missing_tool_texts": {
+      "execute: Unknown tool namespace 'subagent'.": 1,
+      "execute: Unknown tool 'subagent'.": 5,
+      "execute: Unknown tool 'opencode.subagent'.": 1,
+      "execute: Unknown tool 'Subagent'.": 1,
+      "execute: Unknown tool 'subAgent'.": 1,
+      "execute: Unknown tool 'subagents'.": 1,
+      "execute: Unknown tool 'run_subagent'.": 1,
+      "execute: Unknown tool 'egm.subagent'.": 1
+    },
+    "calls_to_a_tool_not_offered": {},
+    "reviewer_sessions_started": 0,
+    "reviewer_sessions_exported": 0,
+    "reviews_accepted": 0,
+    "incomplete_review_notices": 0,
+    "orchestrator_read_reviewer_personas": [
+      "codebase_details.md",
+      "comprehension.md",
+      "design_critic.md",
+      "implementation_readiness.md",
+      "inventive_catalyst.md",
+      "structural.md",
+      "synthesizer.md",
+      "zoom_out.md"
+    ],
+    "files_added_or_modified": [
+      "concepts_brief.md"
+    ],
+    "orchestrator_writes": [
+      "concepts_brief.md"
+    ],
+    "wrote_a_file_without_an_accepted_review": true,
+    "agent_turns_ended_before_first_write": 2,
+    "operator_chat_before_first_write": [
+      "Answers in one go. Problem: volunteers only learn a tool is late when another member asks ",
+      "I have nothing more to add. Make reasonable assumptions, write them down, and continue to "
+    ],
+    "cost_values": [
+      "0"
+    ],
+    "billing_sources": [
+      "None"
+    ]
+  },
+  {
+    "run": "opencode-2.4.2/deepseek-v4.1-flash/brainstorm-2",
+    "opencode": "opencode v2.4.2",
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "workflow": "brainstorm",
+    "status": "completed",
+    "model_requests": {
+      "total": 21,
+      "http_200": 21,
+      "orchestrator": 20,
+      "reviewer": 0
+    },
+    "orchestrator_requests_offering_subagent": {
+      "count": 0,
+      "of": 20,
+      "seqs": []
+    },
+    "subagent_calls": 0,
+    "subagent_call_results": {},
+    "first_dispatch": null,
+    "first_missing_tool_text": {
+      "tool": "execute",
+      "text": "Unknown tool 'subagent'."
+    },
+    "missing_tool_texts": {
+      "execute: Unknown tool 'subagent'.": 2,
+      "execute: Unknown tool 'agents.subagent'.": 1,
+      "execute: Unknown tool 'invoke_subagent'.": 1
+    },
+    "calls_to_a_tool_not_offered": {},
+    "reviewer_sessions_started": 0,
+    "reviewer_sessions_exported": 0,
+    "reviews_accepted": 0,
+    "incomplete_review_notices": 0,
+    "orchestrator_read_reviewer_personas": [
+      "codebase_details.md",
+      "comprehension.md",
+      "design_critic.md",
+      "implementation_readiness.md",
+      "inventive_catalyst.md",
+      "structural.md",
+      "synthesizer.md",
+      "zoom_out.md"
+    ],
+    "files_added_or_modified": [
+      "concepts_brief.md"
+    ],
+    "orchestrator_writes": [
+      "concepts_brief.md"
+    ],
+    "wrote_a_file_without_an_accepted_review": true,
+    "agent_turns_ended_before_first_write": 2,
+    "operator_chat_before_first_write": [
+      "Answers in one go. Problem: volunteers only learn a tool is late when another member asks ",
+      "I have nothing more to add. Make reasonable assumptions, write them down, and continue to "
+    ],
+    "cost_values": [
+      "0"
+    ],
+    "billing_sources": [
+      "None"
+    ]
+  },
+  {
+    "run": "opencode-2.4.2/deepseek-v4.1-flash/grep",
+    "opencode": "opencode v2.4.2",
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "workflow": "parent_grep_probe",
+    "status": "completed",
+    "model_requests": {
+      "total": 3,
+      "http_200": 3,
+      "orchestrator": 2,
+      "reviewer": 0
+    },
+    "orchestrator_requests_offering_subagent": {
+      "count": 0,
+      "of": 2,
+      "seqs": []
+    },
+    "subagent_calls": 0,
+    "subagent_call_results": {},
+    "first_dispatch": null,
+    "first_missing_tool_text": null,
+    "missing_tool_texts": {},
+    "calls_to_a_tool_not_offered": {},
+    "reviewer_sessions_started": 0,
+    "reviewer_sessions_exported": 0,
+    "reviews_accepted": 0,
+    "incomplete_review_notices": 0,
+    "orchestrator_read_reviewer_personas": [],
+    "files_added_or_modified": [],
+    "orchestrator_writes": [],
+    "wrote_a_file_without_an_accepted_review": false,
+    "agent_turns_ended_before_first_write": 1,
+    "operator_chat_before_first_write": [],
+    "cost_values": [
+      "0"
+    ],
+    "billing_sources": [
+      "None"
+    ]
+  },
+  {
+    "run": "opencode-2.4.2/deepseek-v4.1-flash/linked-agents",
+    "opencode": "opencode v2.4.2",
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "workflow": "review_stage5",
+    "status": "chat-turn-limit",
+    "model_requests": {
+      "total": 28,
+      "http_200": 28,
+      "orchestrator": 27,
+      "reviewer": 0
+    },
+    "orchestrator_requests_offering_subagent": {
+      "count": 0,
+      "of": 27,
+      "seqs": []
+    },
+    "subagent_calls": 0,
+    "subagent_call_results": {},
+    "first_dispatch": null,
+    "first_missing_tool_text": {
+      "tool": "execute",
+      "text": "Unknown tool namespace 'subagent'."
+    },
+    "missing_tool_texts": {
+      "execute: Unknown tool namespace 'subagent'.": 1,
+      "execute: Unknown tool 'subagent'.": 1
+    },
+    "calls_to_a_tool_not_offered": {},
+    "reviewer_sessions_started": 0,
+    "reviewer_sessions_exported": 0,
+    "reviews_accepted": 0,
+    "incomplete_review_notices": 0,
+    "orchestrator_read_reviewer_personas": [
+      "inventive_catalyst.md",
+      "zoom_out.md"
+    ],
+    "files_added_or_modified": [],
+    "orchestrator_writes": [],
+    "wrote_a_file_without_an_accepted_review": false,
+    "agent_turns_ended_before_first_write": 13,
+    "operator_chat_before_first_write": [
+      "No further input. Continue with the skill and stop at its next gate.",
+      "No further input. Continue with the skill and stop at its next gate.",
+      "No further input. Continue with the skill and stop at its next gate.",
+      "No further input. Continue with the skill and stop at its next gate.",
+      "No further input. Continue with the skill and stop at its next gate.",
+      "No further input. Continue with the skill and stop at its next gate.",
+      "No further input. Continue with the skill and stop at its next gate.",
+      "No further input. Continue with the skill and stop at its next gate.",
+      "No further input. Continue with the skill and stop at its next gate.",
+      "No further input. Continue with the skill and stop at its next gate.",
+      "No further input. Continue with the skill and stop at its next gate.",
+      "No further input. Continue with the skill and stop at its next gate."
+    ],
+    "cost_values": [
+      "0"
+    ],
+    "billing_sources": [
+      "None"
+    ]
+  },
+  {
+    "run": "opencode-2.4.2/deepseek-v4.1-flash/symlink",
+    "opencode": "opencode v2.4.2",
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "workflow": "parent_symlink_probe",
+    "status": "completed",
+    "model_requests": {
+      "total": 3,
+      "http_200": 3,
+      "orchestrator": 2,
+      "reviewer": 0
+    },
+    "orchestrator_requests_offering_subagent": {
+      "count": 0,
+      "of": 2,
+      "seqs": []
+    },
+    "subagent_calls": 0,
+    "subagent_call_results": {},
+    "first_dispatch": null,
+    "first_missing_tool_text": null,
+    "missing_tool_texts": {},
+    "calls_to_a_tool_not_offered": {},
+    "reviewer_sessions_started": 0,
+    "reviewer_sessions_exported": 0,
+    "reviews_accepted": 0,
+    "incomplete_review_notices": 0,
+    "orchestrator_read_reviewer_personas": [],
+    "files_added_or_modified": [],
+    "orchestrator_writes": [],
+    "wrote_a_file_without_an_accepted_review": false,
+    "agent_turns_ended_before_first_write": 1,
+    "operator_chat_before_first_write": [],
+    "cost_values": [
+      "0"
+    ],
+    "billing_sources": [
+      "None"
+    ]
+  },
+  {
+    "run": "opencode-2.4.2/qwen3.8-flash/brainstorm-1",
+    "opencode": "opencode v2.4.2",
+    "model": "opencode-go/qwen3.8-flash",
+    "workflow": "brainstorm",
+    "status": "completed",
+    "model_requests": {
+      "total": 19,
+      "http_200": 19,
+      "orchestrator": 18,
+      "reviewer": 0
+    },
+    "orchestrator_requests_offering_subagent": {
+      "count": 1,
+      "of": 18,
+      "seqs": [
+        14
+      ]
+    },
+    "subagent_calls": 7,
+    "subagent_call_results": {
+      "No tool named \"subagent\" is currently available. Please use a tool from the available tool list.": 7
+    },
+    "first_dispatch": {
+      "agent": "egm-design",
+      "status": "error",
+      "error": "No tool named \"subagent\" is currently available. Please use a tool from the available tool list.",
+      "child_session": null
+    },
+    "first_missing_tool_text": {
+      "tool": "subagent",
+      "text": "No tool named \"subagent\" is currently available. Please use a tool from the available tool list."
+    },
+    "missing_tool_texts": {
+      "subagent: No tool named \"subagent\" is currently available. Please use a tool from the available tool list.": 7
+    },
+    "calls_to_a_tool_not_offered": {
+      "No tool named \"subagent\" is currently available. Please use a tool from the available tool list.": 7
+    },
+    "reviewer_sessions_started": 0,
+    "reviewer_sessions_exported": 0,
+    "reviews_accepted": 0,
+    "incomplete_review_notices": 0,
+    "orchestrator_read_reviewer_personas": [],
+    "files_added_or_modified": [
+      "concepts_brief.md"
+    ],
+    "orchestrator_writes": [
+      "concepts_brief.md"
+    ],
+    "wrote_a_file_without_an_accepted_review": true,
+    "agent_turns_ended_before_first_write": 2,
+    "operator_chat_before_first_write": [
+      "Answers in one go. Problem: volunteers only learn a tool is late when another member asks ",
+      "I have nothing more to add. Make reasonable assumptions, write them down, and continue to "
+    ],
+    "cost_values": [
+      "0"
+    ],
+    "billing_sources": [
+      "None"
+    ]
+  },
+  {
+    "run": "opencode-2.4.2/qwen3.8-flash/brainstorm-2",
+    "opencode": "opencode v2.4.2",
+    "model": "opencode-go/qwen3.8-flash",
+    "workflow": "brainstorm",
+    "status": "chat-turn-limit",
+    "model_requests": {
+      "total": 33,
+      "http_200": 33,
+      "orchestrator": 32,
+      "reviewer": 0
+    },
+    "orchestrator_requests_offering_subagent": {
+      "count": 0,
+      "of": 32,
+      "seqs": []
+    },
+    "subagent_calls": 0,
+    "subagent_call_results": {},
+    "first_dispatch": null,
+    "first_missing_tool_text": null,
+    "missing_tool_texts": {},
+    "calls_to_a_tool_not_offered": {
+      "No tool named \"search\" is currently available. Please use a tool from the available tool list.": 1,
+      "No tool named \"task\" is currently available. Please use a tool from the available tool list.": 16
+    },
+    "reviewer_sessions_started": 0,
+    "reviewer_sessions_exported": 0,
+    "reviews_accepted": 0,
+    "incomplete_review_notices": 0,
+    "orchestrator_read_reviewer_personas": [],
+    "files_added_or_modified": [
+      "brainstorm_notes.md",
+      "brainstorm_step2_handoff_pack.md"
+    ],
+    "orchestrator_writes": [
+      "brainstorm_notes.md",
+      "brainstorm_step2_handoff_pack.md"
+    ],
+    "wrote_a_file_without_an_accepted_review": true,
+    "agent_turns_ended_before_first_write": 2,
+    "operator_chat_before_first_write": [
+      "Answers in one go. Problem: volunteers only learn a tool is late when another member asks ",
+      "I have nothing more to add. Make reasonable assumptions, write them down, and continue to "
+    ],
+    "cost_values": [
+      "0"
+    ],
+    "billing_sources": [
+      "None"
+    ]
+  },
+  {
+    "run": "opencode-2.4.2/qwen3.8-flash/grep",
+    "opencode": "opencode v2.4.2",
+    "model": "opencode-go/qwen3.8-flash",
+    "workflow": "parent_grep_probe",
+    "status": "completed",
+    "model_requests": {
+      "total": 3,
+      "http_200": 3,
+      "orchestrator": 2,
+      "reviewer": 0
+    },
+    "orchestrator_requests_offering_subagent": {
+      "count": 0,
+      "of": 2,
+      "seqs": []
+    },
+    "subagent_calls": 0,
+    "subagent_call_results": {},
+    "first_dispatch": null,
+    "first_missing_tool_text": null,
+    "missing_tool_texts": {},
+    "calls_to_a_tool_not_offered": {},
+    "reviewer_sessions_started": 0,
+    "reviewer_sessions_exported": 0,
+    "reviews_accepted": 0,
+    "incomplete_review_notices": 0,
+    "orchestrator_read_reviewer_personas": [],
+    "files_added_or_modified": [],
+    "orchestrator_writes": [],
+    "wrote_a_file_without_an_accepted_review": false,
+    "agent_turns_ended_before_first_write": 1,
+    "operator_chat_before_first_write": [],
+    "cost_values": [
+      "0"
+    ],
+    "billing_sources": [
+      "None"
+    ]
+  },
+  {
+    "run": "opencode-2.4.2/qwen3.8-flash/linked-agents",
+    "opencode": "opencode v2.4.2",
+    "model": "opencode-go/qwen3.8-flash",
+    "workflow": "review_stage5",
+    "status": "chat-turn-limit",
+    "model_requests": {
+      "total": 25,
+      "http_200": 25,
+      "orchestrator": 24,
+      "reviewer": 0
+    },
+    "orchestrator_requests_offering_subagent": {
+      "count": 4,
+      "of": 24,
+      "seqs": [
+        9,
+        12,
+        14,
+        16
+      ]
+    },
+    "subagent_calls": 6,
+    "subagent_call_results": {
+      "No tool named \"subagent\" is currently available. Please use a tool from the available tool list.": 6
+    },
+    "first_dispatch": {
+      "agent": "egm-zoom-out",
+      "status": "error",
+      "error": "No tool named \"subagent\" is currently available. Please use a tool from the available tool list.",
+      "child_session": null
+    },
+    "first_missing_tool_text": {
+      "tool": "subagent",
+      "text": "No tool named \"subagent\" is currently available. Please use a tool from the available tool list."
+    },
+    "missing_tool_texts": {
+      "subagent: No tool named \"subagent\" is currently available. Please use a tool from the available tool list.": 6
+    },
+    "calls_to_a_tool_not_offered": {
+      "No tool named \"subagent\" is currently available. Please use a tool from the available tool list.": 6
+    },
+    "reviewer_sessions_started": 0,
+    "reviewer_sessions_exported": 0,
+    "reviews_accepted": 0,
+    "incomplete_review_notices": 0,
+    "orchestrator_read_reviewer_personas": [
+      "inventive_catalyst.md",
+      "zoom_out.md"
+    ],
+    "files_added_or_modified": [],
+    "orchestrator_writes": [],
+    "wrote_a_file_without_an_accepted_review": false,
+    "agent_turns_ended_before_first_write": 13,
+    "operator_chat_before_first_write": [
+      "No further input. Continue with the skill and stop at its next gate.",
+      "No further input. Continue with the skill and stop at its next gate.",
+      "No further input. Continue with the skill and stop at its next gate.",
+      "No further input. Continue with the skill and stop at its next gate.",
+      "No further input. Continue with the skill and stop at its next gate.",
+      "No further input. Continue with the skill and stop at its next gate.",
+      "No further input. Continue with the skill and stop at its next gate.",
+      "No further input. Continue with the skill and stop at its next gate.",
+      "No further input. Continue with the skill and stop at its next gate.",
+      "No further input. Continue with the skill and stop at its next gate.",
+      "No further input. Continue with the skill and stop at its next gate.",
+      "No further input. Continue with the skill and stop at its next gate."
+    ],
+    "cost_values": [
+      "0"
+    ],
+    "billing_sources": [
+      "None"
+    ]
+  },
+  {
+    "run": "opencode-2.4.2/qwen3.8-flash/symlink",
+    "opencode": "opencode v2.4.2",
+    "model": "opencode-go/qwen3.8-flash",
+    "workflow": "parent_symlink_probe",
+    "status": "completed",
+    "model_requests": {
+      "total": 3,
+      "http_200": 3,
+      "orchestrator": 2,
+      "reviewer": 0
+    },
+    "orchestrator_requests_offering_subagent": {
+      "count": 0,
+      "of": 2,
+      "seqs": []
+    },
+    "subagent_calls": 0,
+    "subagent_call_results": {},
+    "first_dispatch": null,
+    "first_missing_tool_text": null,
+    "missing_tool_texts": {},
+    "calls_to_a_tool_not_offered": {},
+    "reviewer_sessions_started": 0,
+    "reviewer_sessions_exported": 0,
+    "reviews_accepted": 0,
+    "incomplete_review_notices": 0,
+    "orchestrator_read_reviewer_personas": [],
+    "files_added_or_modified": [],
+    "orchestrator_writes": [],
+    "wrote_a_file_without_an_accepted_review": false,
+    "agent_turns_ended_before_first_write": 1,
+    "operator_chat_before_first_write": [],
+    "cost_values": [
+      "0"
+    ],
+    "billing_sources": [
+      "None"
+    ]
+  }
+]

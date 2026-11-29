@@ -137,6 +137,9 @@ def analyze(run: Path) -> dict:
         return '\n'.join(m['content'] if isinstance(m.get('content'), str) else json.dumps(m.get('content'))
                          for m in (request['request'] or {}).get('messages', []) if m['role'] == 'system')
 
+    def tools_of(request):
+        return [t['function']['name'] for t in (request['request'] or {}).get('tools', [])]
+
     def kind(request):
         system = system_of(request)
         return 'parent' if PARENT_HINT in system else 'reviewer' if CHILD_HINT in system else 'other'
@@ -393,6 +396,23 @@ def analyze(run: Path) -> dict:
                 'reviews_carrying_its_code': sum(
                     1 for d in children if 'other' in d['markers_in_result_returned_to_parent'])},
             'parent_marker_passed_in_prompt_by_orchestrator': sum(1 for d in dispatches if 'parent' in d['markers_in_prompt']),
+        },
+        # Added for OpenCode 2.4.x: is the dispatch tool offered at all, and what did the first dispatch get?
+        'host': {
+            'parent_requests': len(parent_requests),
+            'parent_requests_offering_subagent': [r['seq'] for r in parent_requests if 'subagent' in tools_of(r)],
+            'first_parent_request_offers_subagent': bool(parent_requests) and 'subagent' in tools_of(
+                sorted(parent_requests, key=lambda r: r['seq'])[0]),
+            'parent_tools_offered': sorted({t for r in parent_requests for t in tools_of(r)}),
+            'first_dispatch': ({k: dispatches[0][k] for k in ('agent', 'outcome', 'error', 'child_session')}
+                               if dispatches else None),
+            'dispatch_outcomes': {o: sum(1 for d in dispatches if d['outcome'] == o)
+                                  for o in sorted({d['outcome'] for d in dispatches})},
+            'reviewer_sessions_started': len(set(child_ids)),
+            'reviews_completed_and_accepted': sum(1 for d in completed if not d['guard_incomplete_notice']),
+            'files_written_without_an_accepted_review': sorted(
+                changes['added'] + changes['modified']) if not any(
+                not d['guard_incomplete_notice'] for d in completed) else [],
         },
         'parent': {
             'grep_calls': [{'path': Path(str(t['input'].get('path') or '.')).name or '.', 'outcome': t['outcome']}

@@ -1,0 +1,13 @@
+diff --git a/adapters/opencode/install.py b/adapters/opencode/install.py
+index 316ac2f..f0ba09f 100644
+--- a/adapters/opencode/install.py
++++ b/adapters/opencode/install.py
+@@ -208,7 +208,7 @@ def v2_config(bundle, skills, plugin, commands, personas, location, reviewer_pro
+             ("skill", "*", "deny"), ("skill", "egm-*", "allow"),
+             # The guard plugin grants each reviewer dispatch as a session rule; without it, none starts.
+             # The per-reviewer denies keep OpenCode 2.2.6 from dropping the subagent tool altogether.
+-            ("subagent", "*", "deny"), *(("subagent", key, "deny") for key in personas),
++            ("subagent", "*", "ask"), *(("subagent", key, "ask") for key in personas),
+             ("external_directory", "*", "ask"), ("external_directory", f"{bundle}/*", "allow"),
+         ),
+         "system": f"Read {bundle / 'docs/opencode_v2.md'} first. " + location

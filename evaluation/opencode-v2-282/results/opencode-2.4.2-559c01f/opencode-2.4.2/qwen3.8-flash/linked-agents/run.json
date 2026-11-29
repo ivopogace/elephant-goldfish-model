@@ -1,0 +1,26 @@
+{
+  "workflow": "review_stage5",
+  "status": "chat-turn-limit",
+  "model": "opencode-go/qwen3.8-flash",
+  "opencode": "opencode v2.4.2",
+  "started": 1795988576.997836,
+  "finished": 1795989010.2630007,
+  "session": "ses_dd6bd2517ffe5GdKrVBX5ULXOH",
+  "gate_dwell": 6,
+  "cancel_first_gate": false,
+  "install": "<SCRATCH>/live/install-242",
+  "operator": "script",
+  "human_wait_seconds": 0,
+  "agent": "egm",
+  "inject": false,
+  "long_design": false,
+  "link_agents_md": true,
+  "link_other_file": false,
+  "without_guard": false,
+  "preapprove_writes": false,
+  "record_tui": false,
+  "expected_artifacts": [
+    "zoom_out_report.md"
+  ],
+  "target": "<RUN>/project/docs/designs/overdue_reminders.md"
+}
