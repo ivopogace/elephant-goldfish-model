@@ -1,0 +1,42 @@
+{
+  "ses_dcc7e8649ffettuzPexV67zpkj": {
+    "agent": "egm-inventive-catalyst",
+    "parentID": "ses_dcc80d8b1ffe8Nxy60CL3br1lZ",
+    "title": "Brainstorm inventive review"
+  },
+  "ses_dcc7e864dffdg0kubl0I5s5p4T": {
+    "agent": "egm-structural",
+    "parentID": "ses_dcc80d8b1ffe8Nxy60CL3br1lZ",
+    "title": "Brainstorm maintainability review"
+  },
+  "ses_dcc7e864dffew3Ynz76rotwcWD": {
+    "agent": "egm-implementation-readiness",
+    "parentID": "ses_dcc80d8b1ffe8Nxy60CL3br1lZ",
+    "title": "Brainstorm compatibility review"
+  },
+  "ses_dcc7e864fffcNNv2Lz9SGZDqH1": {
+    "agent": "egm-comprehension",
+    "parentID": "ses_dcc80d8b1ffe8Nxy60CL3br1lZ",
+    "title": "Brainstorm UX review"
+  },
+  "ses_dcc7e864fffddeKO66GdNLLZrT": {
+    "agent": "egm-zoom-out",
+    "parentID": "ses_dcc80d8b1ffe8Nxy60CL3br1lZ",
+    "title": "Brainstorm YAGNI review"
+  },
+  "ses_dcc7e864fffesZZ1qGyLxotdQd": {
+    "agent": "egm-codebase-details",
+    "parentID": "ses_dcc80d8b1ffe8Nxy60CL3br1lZ",
+    "title": "Brainstorm observability review"
+  },
+  "ses_dcc7e8652ffebTawpPJsYDqtTy": {
+    "agent": "egm-design",
+    "parentID": "ses_dcc80d8b1ffe8Nxy60CL3br1lZ",
+    "title": "Brainstorm design review"
+  },
+  "ses_dcc80d8b1ffe8Nxy60CL3br1lZ": {
+    "agent": "egm",
+    "parentID": null,
+    "title": "Overdue reminders for lendr"
+  }
+}

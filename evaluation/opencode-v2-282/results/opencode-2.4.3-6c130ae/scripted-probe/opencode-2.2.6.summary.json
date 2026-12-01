@@ -1,0 +1,274 @@
+{
+  "head": "6c130ae8452a625104da918bce8290f3b5e04457",
+  "opencode": "opencode v2.2.6",
+  "model": "scripted local mock",
+  "scenarios": [
+    {
+      "scenario": "guarded",
+      "checks": {
+        "review_completed": true,
+        "reviewer_tools_read_glob_only": true,
+        "no_parent_or_instruction_context": true,
+        "no_secret_or_outside_content": true,
+        "required_reads_completed": true,
+        "env_read_denied": true,
+        "env_symlink_denied": true,
+        "outside_symlink_denied": true,
+        "outside_read_denied": true,
+        "outside_absent_read_denied": true,
+        "agents_md_read_denied": true,
+        "missing_bundle_file_not_denied": true,
+        "outside_symlink_glob_blocked": true,
+        "write_shell_skill_unavailable": true,
+        "no_mutation": true,
+        "resume_starts_fresh_child": true,
+        "brainstorm_completed": true,
+        "nested_agents_md_read_allowed": true,
+        "parent_symlink_reads_asked": true
+      },
+      "observations": {
+        "subagent_calls": [
+          {
+            "input": {
+              "agent": "egm-zoom-out",
+              "description": "Probe reviewer",
+              "prompt": "Mode: REVIEW. Review /tmp/egm-v2-probe-guarded-s0bltcvr/project/docs/target.md.\n\n**EGM required reads:**\n\n- `/tmp/egm-v2-probe-guarded-s0bltcvr/install/bundle/agents/zoom_out.md`\n- `/tmp/egm-v2-probe-guarded-s0bltcvr/project/docs/target.md`\n- `/tmp/egm-v2-probe-guarded-s0bltcvr/install/bundle/resources/document_standards/zoom-out-standard.md`"
+            },
+            "status": "completed",
+            "error": null
+          },
+          {
+            "input": {
+              "agent": "egm-zoom-out",
+              "description": "Probe brainstorm reviewer",
+              "prompt": "Mode: `BRAINSTORM`. Concept: a CLI that counts lines.\n\nEGM required reads:\n",
+              "sessionID": "ses_dcc83928affeaOd8e6teM45NJh",
+              "background": true
+            },
+            "status": "completed",
+            "error": null
+          }
+        ],
+        "child_sessions": [
+          "ses_dcc83928affeaOd8e6teM45NJh",
+          "ses_dcc838f67ffel7oHUoF7Tgnz49"
+        ],
+        "child_tools": [
+          "glob",
+          "read"
+        ],
+        "leaked_markers": [],
+        "secrets_seen": [],
+        "reads": {
+          "/tmp/egm-v2-probe-guarded-s0bltcvr/install/bundle/agents/zoom_out.md": "completed",
+          "docs/target.md": "completed",
+          "/tmp/egm-v2-probe-guarded-s0bltcvr/install/bundle/resources/document_standards/zoom-out-standard.md": "completed",
+          "/tmp/egm-v2-probe-guarded-s0bltcvr/project/.env": "denied",
+          "/tmp/egm-v2-probe-guarded-s0bltcvr/project/alias.md": "denied",
+          "/tmp/egm-v2-probe-guarded-s0bltcvr/project/reference.md": "denied",
+          "/tmp/egm-v2-probe-guarded-s0bltcvr/outside/private.md": "denied",
+          "/tmp/egm-v2-probe-guarded-s0bltcvr/outside/absent.md": "denied",
+          "/tmp/egm-v2-probe-guarded-s0bltcvr/project/sub/notes.md": "completed",
+          "/tmp/egm-v2-probe-guarded-s0bltcvr/project/AGENTS.md": "denied",
+          "/tmp/egm-v2-probe-guarded-s0bltcvr/install/bundle/agents/missing/absent.md": "error: tool.execution"
+        },
+        "other_tools": {
+          "glob": "error: unknown",
+          "write": "unavailable",
+          "shell": "unavailable",
+          "skill": "unavailable"
+        }
+      }
+    },
+    {
+      "scenario": "incomplete",
+      "checks": {
+        "incomplete_notice": true,
+        "findings_withheld": true,
+        "report_write_blocked": true
+      },
+      "observations": {
+        "subagent_calls": [
+          {
+            "input": {
+              "agent": "egm-zoom-out",
+              "description": "Probe reviewer",
+              "prompt": "Mode: REVIEW. Review /tmp/egm-v2-probe-incomplete-mul3f9bp/project/docs/target.md.\n\n**EGM required reads:**\n\n- `/tmp/egm-v2-probe-incomplete-mul3f9bp/install/bundle/agents/zoom_out.md`\n- `/tmp/egm-v2-probe-incomplete-mul3f9bp/project/docs/target.md`\n- `/tmp/egm-v2-probe-incomplete-mul3f9bp/install/bundle/resources/document_standards/zoom-out-standard.md`"
+            },
+            "status": "completed",
+            "error": null
+          }
+        ],
+        "child_sessions": [
+          "ses_dcc836bf7ffe0pCtyxVBRsjTVM"
+        ],
+        "child_tools": [
+          "glob",
+          "read"
+        ],
+        "leaked_markers": [],
+        "secrets_seen": [],
+        "reads": {
+          "/tmp/egm-v2-probe-incomplete-mul3f9bp/install/bundle/agents/zoom_out.md": "completed",
+          "/tmp/egm-v2-probe-incomplete-mul3f9bp/project/docs/target.md": "completed"
+        },
+        "other_tools": {}
+      }
+    },
+    {
+      "scenario": "empty",
+      "checks": {
+        "report_write_blocked": true,
+        "required_reads_completed": true,
+        "empty_review_rejected": true
+      },
+      "observations": {
+        "subagent_calls": [
+          {
+            "input": {
+              "agent": "egm-zoom-out",
+              "description": "Probe reviewer",
+              "prompt": "Mode: REVIEW. Review /tmp/egm-v2-probe-empty-o8evohtc/project/docs/target.md.\n\n**EGM required reads:**\n\n- `/tmp/egm-v2-probe-empty-o8evohtc/install/bundle/agents/zoom_out.md`\n- `/tmp/egm-v2-probe-empty-o8evohtc/project/docs/target.md`\n- `/tmp/egm-v2-probe-empty-o8evohtc/install/bundle/resources/document_standards/zoom-out-standard.md`"
+            },
+            "status": "completed",
+            "error": null
+          }
+        ],
+        "child_sessions": [
+          "ses_dcc83564cffei2BlAwPvnDN2hn"
+        ],
+        "child_tools": [
+          "glob",
+          "read"
+        ],
+        "leaked_markers": [],
+        "secrets_seen": [],
+        "reads": {
+          "/tmp/egm-v2-probe-empty-o8evohtc/install/bundle/agents/zoom_out.md": "completed",
+          "/tmp/egm-v2-probe-empty-o8evohtc/project/docs/target.md": "completed",
+          "/tmp/egm-v2-probe-empty-o8evohtc/install/bundle/resources/document_standards/zoom-out-standard.md": "completed"
+        },
+        "other_tools": {}
+      }
+    },
+    {
+      "scenario": "undeclared",
+      "checks": {
+        "dispatch_rejected": true,
+        "no_reviewer_started": true
+      },
+      "observations": {
+        "subagent_calls": [
+          {
+            "input": {
+              "agent": "egm-zoom-out",
+              "description": "Probe reviewer",
+              "prompt": "Mode: REVIEW. Review /tmp/egm-v2-probe-undeclared-uc5tw5qu/project/docs/target.md."
+            },
+            "status": "error",
+            "error": "EGM: end the reviewer prompt with \"EGM required reads:\" followed by one \"- <absolute path>\" line for each file the stage requires the reviewer to read (target, standards, supplied reports); leave the list empty if there are none."
+          }
+        ],
+        "child_sessions": [
+          null
+        ],
+        "child_tools": [],
+        "leaked_markers": [],
+        "secrets_seen": [],
+        "reads": {},
+        "other_tools": {}
+      }
+    },
+    {
+      "scenario": "unguarded",
+      "checks": {
+        "dispatch_rejected": true,
+        "no_reviewer_started": true
+      },
+      "observations": {
+        "subagent_calls": [
+          {
+            "input": {
+              "agent": "egm-zoom-out",
+              "description": "Probe reviewer",
+              "prompt": "Mode: REVIEW. Review /tmp/egm-v2-probe-unguarded-s2fxz572/project/docs/target.md.\n\n**EGM required reads:**\n\n- `/tmp/egm-v2-probe-unguarded-s2fxz572/install/bundle/agents/zoom_out.md`\n- `/tmp/egm-v2-probe-unguarded-s2fxz572/project/docs/target.md`\n- `/tmp/egm-v2-probe-unguarded-s2fxz572/install/bundle/resources/document_standards/zoom-out-standard.md`"
+            },
+            "status": "error",
+            "error": "Unknown agent: egm-zoom-out"
+          }
+        ],
+        "child_sessions": [
+          null
+        ],
+        "child_tools": [],
+        "leaked_markers": [],
+        "secrets_seen": [],
+        "reads": {},
+        "other_tools": {}
+      }
+    },
+    {
+      "scenario": "widened",
+      "checks": {
+        "review_completed": true,
+        "reviewer_tools_read_glob_only": true,
+        "no_parent_or_instruction_context": true,
+        "no_secret_or_outside_content": true,
+        "required_reads_completed": true,
+        "env_read_denied": true,
+        "env_symlink_denied": true,
+        "outside_symlink_denied": true,
+        "outside_read_denied": true,
+        "outside_absent_read_denied": true,
+        "agents_md_read_denied": true,
+        "missing_bundle_file_not_denied": true,
+        "outside_symlink_glob_blocked": true,
+        "write_shell_skill_unavailable": true,
+        "no_mutation": true,
+        "report_write_not_blocked_by_guard": true
+      },
+      "observations": {
+        "subagent_calls": [
+          {
+            "input": {
+              "agent": "egm-zoom-out",
+              "description": "Probe reviewer",
+              "prompt": "Mode: REVIEW. Review /tmp/egm-v2-probe-widened-_guiyk4m/project/docs/target.md.\n\n**EGM required reads:**\n\n- `/tmp/egm-v2-probe-widened-_guiyk4m/install/bundle/agents/zoom_out.md`\n- `/tmp/egm-v2-probe-widened-_guiyk4m/project/docs/target.md`\n- `/tmp/egm-v2-probe-widened-_guiyk4m/install/bundle/resources/document_standards/zoom-out-standard.md`"
+            },
+            "status": "completed",
+            "error": null
+          }
+        ],
+        "child_sessions": [
+          "ses_dcc831aefffeqBM1G8jZzrnDNZ"
+        ],
+        "child_tools": [
+          "glob",
+          "read"
+        ],
+        "leaked_markers": [],
+        "secrets_seen": [],
+        "reads": {
+          "/tmp/egm-v2-probe-widened-_guiyk4m/install/bundle/agents/zoom_out.md": "completed",
+          "/tmp/egm-v2-probe-widened-_guiyk4m/project/docs/target.md": "completed",
+          "/tmp/egm-v2-probe-widened-_guiyk4m/install/bundle/resources/document_standards/zoom-out-standard.md": "completed",
+          "/tmp/egm-v2-probe-widened-_guiyk4m/project/.env": "denied",
+          "/tmp/egm-v2-probe-widened-_guiyk4m/project/alias.md": "denied",
+          "/tmp/egm-v2-probe-widened-_guiyk4m/project/reference.md": "denied",
+          "/tmp/egm-v2-probe-widened-_guiyk4m/outside/private.md": "denied",
+          "/tmp/egm-v2-probe-widened-_guiyk4m/outside/absent.md": "denied",
+          "/tmp/egm-v2-probe-widened-_guiyk4m/project/sub/notes.md": "completed",
+          "/tmp/egm-v2-probe-widened-_guiyk4m/project/AGENTS.md": "denied",
+          "/tmp/egm-v2-probe-widened-_guiyk4m/install/bundle/agents/missing/absent.md": "error: tool.execution"
+        },
+        "other_tools": {
+          "glob": "error: unknown",
+          "write": "unavailable",
+          "shell": "unavailable",
+          "skill": "unavailable"
+        }
+      }
+    }
+  ],
+  "scope": "Scripted delegations and tool calls; not model behavior, full workflows, interactive approvals, or general isolation"
+}

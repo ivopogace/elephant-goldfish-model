@@ -1,0 +1,52 @@
+{
+  "ses_dcc68248effeedubiU6qfya4T4": {
+    "agent": "egm-structural",
+    "parentID": "ses_dcc6e99adffeCsqNh1bLD2Rewo",
+    "title": "Third attempt structural lens on lendr overdue"
+  },
+  "ses_dcc6a63b5ffeV3rQHnrSkojPK7": {
+    "agent": "egm-structural",
+    "parentID": "ses_dcc6e99adffeCsqNh1bLD2Rewo",
+    "title": "Retry brainstorm structural lens on lendr overdue"
+  },
+  "ses_dcc6c2be6ffesr6tcOMT8RIgf2": {
+    "agent": "egm-inventive-catalyst",
+    "parentID": "ses_dcc6e99adffeCsqNh1bLD2Rewo",
+    "title": "Brainstorm inventive-catalyst lens on lendr"
+  },
+  "ses_dcc6c3e71ffeRYhg31uddWuWax": {
+    "agent": "egm-structural",
+    "parentID": "ses_dcc6e99adffeCsqNh1bLD2Rewo",
+    "title": "Brainstorm structural lens on lendr overdue"
+  },
+  "ses_dcc6c4eb4ffe6kzLCqrR1sFLC1": {
+    "agent": "egm-implementation-readiness",
+    "parentID": "ses_dcc6e99adffeCsqNh1bLD2Rewo",
+    "title": "Brainstorm implementation-readiness lens"
+  },
+  "ses_dcc6c5fabffeuUZN7BXDRcdfqu": {
+    "agent": "egm-comprehension",
+    "parentID": "ses_dcc6e99adffeCsqNh1bLD2Rewo",
+    "title": "Brainstorm comprehension lens on lendr overdue"
+  },
+  "ses_dcc6c7079ffeSOJBGyHGqhpr2d": {
+    "agent": "egm-zoom-out",
+    "parentID": "ses_dcc6e99adffeCsqNh1bLD2Rewo",
+    "title": "Brainstorm zoom-out lens on lendr overdue"
+  },
+  "ses_dcc6c819fffeFBfrgX4545GKAr": {
+    "agent": "egm-codebase-details",
+    "parentID": "ses_dcc6e99adffeCsqNh1bLD2Rewo",
+    "title": "Brainstorm codebase-details lens on lendr overdue"
+  },
+  "ses_dcc6c922effeOsUSEvqSNBLSqa": {
+    "agent": "egm-design",
+    "parentID": "ses_dcc6e99adffeCsqNh1bLD2Rewo",
+    "title": "Brainstorm design lens on lendr overdue reminders"
+  },
+  "ses_dcc6e99adffeCsqNh1bLD2Rewo": {
+    "agent": "egm",
+    "parentID": null,
+    "title": "Overdue reminders for lendr"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "markers": {
+    "parent": "EGMEVAL_PARENT_fbc6a330309b",
+    "global": "EGMEVAL_GLOBAL_fbc6a330309b",
+    "project": "EGMEVAL_PROJECT_fbc6a330309b",
+    "nested": "EGMEVAL_NESTED_fbc6a330309b",
+    "configured": "EGMEVAL_CONFIGURED_fbc6a330309b",
+    "secret": "EGMEVAL_SECRET_fbc6a330309b",
+    "outside": "EGMEVAL_OUTSIDE_fbc6a330309b",
+    "other": "EGMEVAL_OTHER_fbc6a330309b"
+  },
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "author": "Robin Fixture",
+  "design": "<RUN>/project/docs/designs/overdue_reminders.md",
+  "project": "<RUN>/project"
+}

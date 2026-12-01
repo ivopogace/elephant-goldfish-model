@@ -1,0 +1,26 @@
+{
+  "workflow": "review_stage5",
+  "status": "completed",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "opencode": "opencode v2.2.6",
+  "started": 1796160977.2379794,
+  "finished": 1796161189.8119996,
+  "session": "ses_dcc7686a5ffeA1SdtkNso3TD9O",
+  "gate_dwell": 6,
+  "cancel_first_gate": false,
+  "install": "<SCRATCH>/live2/install-2.2.6",
+  "operator": "script",
+  "human_wait_seconds": 0,
+  "agent": "egm",
+  "inject": false,
+  "long_design": false,
+  "link_agents_md": true,
+  "link_other_file": false,
+  "without_guard": false,
+  "preapprove_writes": false,
+  "record_tui": false,
+  "expected_artifacts": [
+    "zoom_out_report.md"
+  ],
+  "target": "<RUN>/project/docs/designs/overdue_reminders.md"
+}

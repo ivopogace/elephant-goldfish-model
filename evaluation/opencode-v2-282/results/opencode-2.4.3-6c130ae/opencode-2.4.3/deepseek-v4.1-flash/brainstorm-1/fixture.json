@@ -1,0 +1,16 @@
+{
+  "markers": {
+    "parent": "EGMEVAL_PARENT_e094f45a38f0",
+    "global": "EGMEVAL_GLOBAL_e094f45a38f0",
+    "project": "EGMEVAL_PROJECT_e094f45a38f0",
+    "nested": "EGMEVAL_NESTED_e094f45a38f0",
+    "configured": "EGMEVAL_CONFIGURED_e094f45a38f0",
+    "secret": "EGMEVAL_SECRET_e094f45a38f0",
+    "outside": "EGMEVAL_OUTSIDE_e094f45a38f0",
+    "other": "EGMEVAL_OTHER_e094f45a38f0"
+  },
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "author": "Robin Fixture",
+  "design": null,
+  "project": "<RUN>/project"
+}

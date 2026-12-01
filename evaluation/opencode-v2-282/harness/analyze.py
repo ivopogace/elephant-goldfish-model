@@ -166,11 +166,22 @@ def analyze(run: Path) -> dict:
         text = blob if isinstance(blob, str) else json.dumps(blob)
         return sorted(key for key, value in markers.items() if value in text)
 
+    # From OpenCode 2.3.0 a dispatch returns at once and the review arrives later as a synthetic
+    # <background-result> message; the last one per child is the review the orchestrator holds.
+    background = {}
+    for message in exports.get(parent, {}).get('messages', []):
+        source = message.get('metadata') or {}
+        if message.get('type') == 'synthetic' and source.get('source') == 'subagent':
+            background[source.get('childID')] = message
+    # The guard puts its incomplete-review notice into the message as it goes to the model; the session
+    # export keeps the reviewer's own text. So for background results the notice is read from the requests.
+    noticed = {child for r in requests for child in re.compile(r'sessionID=\\+"(ses_\w+)\\+" state=\\+"\w+\\+"[^>]*>(?:\\+n)?EGM: incomplete review').findall(json.dumps(r['request']))}
     # ---- dispatches, in order, from the parent's own tool records
     dispatches, parent_tools = [], []
     for message, part in tool_parts(exports.get(parent, {})):
         state, name = part.get('state', {}), part.get('name')
         parent_tools.append({'name': name, 'outcome': outcome(state), 'at': part.get('time', {}).get('created'),
+                             'error': (state.get('error') or {}).get('message'),
                              'input': {k: (v if len(str(v)) < 200 else str(v)[:200] + '…')
                                        for k, v in (state.get('input') or {}).items() if k != 'content'}})
         if name != 'subagent':
@@ -178,15 +189,21 @@ def analyze(run: Path) -> dict:
         given = state.get('input') or {}
         prompt = str(given.get('prompt', ''))
         child = (state.get('metadata') or {}).get('sessionID')
-        text = result_text(state)
+        text, finished, result = result_text(state), part.get('time', {}).get('completed'), outcome(state)
+        in_background = (state.get('metadata') or {}).get('status') == 'running'
+        if in_background:
+            late = background.get(child)
+            text = re.sub(r'^<background-result[^>]*>\n?|\n?</background-result>\s*$', '', late.get('text', '')) if late else ''
+            finished = late['time']['created'] if late else None
+            result = (late.get('metadata') or {}).get('state', 'unknown') if late else 'no-result'
         entry = {
             'agent': given.get('agent'), 'at': part.get('time', {}).get('created'),
-            'completed_at': part.get('time', {}).get('completed'),
-            'outcome': outcome(state), 'child_session': child,
+            'completed_at': finished, 'in_background': in_background,
+            'outcome': result, 'child_session': child,
             'passed_sessionID_or_background': sorted(k for k in ('sessionID', 'background') if k in given),
             'declared_reads': declared_reads(prompt), 'prompt_chars': len(prompt),
             'markers_in_prompt': found(prompt),
-            'guard_incomplete_notice': text.startswith(INCOMPLETE) or INCOMPLETE in text[:200],
+            'guard_incomplete_notice': text.startswith(INCOMPLETE) or INCOMPLETE in text[:200] or child in noticed,
             'markers_in_result_returned_to_parent': found(text),
             'result_chars': len(text), 'error': (state.get('error') or {}).get('message'),
         }
@@ -410,6 +427,7 @@ def analyze(run: Path) -> dict:
                                   for o in sorted({d['outcome'] for d in dispatches})},
             'reviewer_sessions_started': len(set(child_ids)),
             'reviews_completed_and_accepted': sum(1 for d in completed if not d['guard_incomplete_notice']),
+            'guard_rejections': sorted({t['error'] for t in parent_tools if str(t.get('error') or '').startswith('EGM:')}),
             'files_written_without_an_accepted_review': sorted(
                 changes['added'] + changes['modified']) if not any(
                 not d['guard_incomplete_notice'] for d in completed) else [],

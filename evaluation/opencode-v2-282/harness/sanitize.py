@@ -23,6 +23,9 @@ def scrubber(run: Path):
     fixture = json.loads((run / 'fixture.json').read_text())
     root = fixture['root']
     replacements = [(root, '<RUN>'), (str(run), '<RUNDIR>'), (str(Path.home()), '<HOME>')]
+    # A model sometimes quotes part of the local scratch directory's identifier in its own words.
+    local = re.search(r'/tmp/claude-\d+/[^/]+/([0-9a-f]{8})-[0-9a-f-]{27}/', root)
+    fragments = [local.group(1)] if local else []
 
     def scrub(text: str) -> str:
         for old, new in replacements:
@@ -30,6 +33,8 @@ def scrubber(run: Path):
         text = re.sub(r'/tmp/claude-\d+/[^/"\\ ]+/[0-9a-f-]{36}/scratchpad', '<SCRATCH>', text)
         # The analyzer shortens long values, which can cut such a path anywhere.
         text = re.sub(r'/tmp/claude-\d+/-[\w-]+(?:/[0-9a-f-]*(?:/scratc\w*)?)?', '<SCRATCH>', text)
+        for fragment in fragments:
+            text = text.replace(fragment, '<LOCAL>')
         return re.sub(r'\borg_[0-9A-Za-z]{10,}', '<ORG>', text)
     return scrub
 

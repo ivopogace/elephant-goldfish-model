@@ -1,0 +1,42 @@
+{
+  "ses_dcc7eeb0dffeQ8ZNUdmo7CmhP4": {
+    "agent": "egm-inventive-catalyst",
+    "parentID": "ses_dcc80d730ffeOtKYcS2BeH9r0P",
+    "title": "Inventive transforms of overdue concept"
+  },
+  "ses_dcc7ef8b6ffeIcENmgdBTTq3Ap": {
+    "agent": "egm-structural",
+    "parentID": "ses_dcc80d730ffeOtKYcS2BeH9r0P",
+    "title": "Structure review of overdue concept"
+  },
+  "ses_dcc7f068affeP6klWd3VB2jY50": {
+    "agent": "egm-implementation-readiness",
+    "parentID": "ses_dcc80d730ffeOtKYcS2BeH9r0P",
+    "title": "Readiness check of overdue concept"
+  },
+  "ses_dcc7f1415ffeKTPen3G6lS4bbG": {
+    "agent": "egm-comprehension",
+    "parentID": "ses_dcc80d730ffeOtKYcS2BeH9r0P",
+    "title": "Comprehension gaps of overdue concept"
+  },
+  "ses_dcc7f21c2ffeKTPcXhRyCfh1E7": {
+    "agent": "egm-zoom-out",
+    "parentID": "ses_dcc80d730ffeOtKYcS2BeH9r0P",
+    "title": "Zoom-out view of overdue concept"
+  },
+  "ses_dcc7f2fe5ffeOh6NYlwz4IvyKN": {
+    "agent": "egm-codebase-details",
+    "parentID": "ses_dcc80d730ffeOtKYcS2BeH9r0P",
+    "title": "Codebase details of overdue concept"
+  },
+  "ses_dcc7f3e1bffesHF0fSJ1qGJmi6": {
+    "agent": "egm-design",
+    "parentID": "ses_dcc80d730ffeOtKYcS2BeH9r0P",
+    "title": "Design critique of overdue concept"
+  },
+  "ses_dcc80d730ffeOtKYcS2BeH9r0P": {
+    "agent": "egm",
+    "parentID": null,
+    "title": "Lendr overdue reminders"
+  }
+}

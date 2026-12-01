@@ -1,0 +1,42 @@
+{
+  "ses_dcc6cd702ffeHNTUsR18pJapEg": {
+    "agent": "egm-inventive-catalyst",
+    "parentID": "ses_dcc6e9932ffe61huOOFpwN5i0h",
+    "title": "Brainstorm inventive catalyst"
+  },
+  "ses_dcc6cd705ffeZodQCbOelrt5rA": {
+    "agent": "egm-structural",
+    "parentID": "ses_dcc6e9932ffe61huOOFpwN5i0h",
+    "title": "Brainstorm structure"
+  },
+  "ses_dcc6cd706ffedP430S1L9kAE4t": {
+    "agent": "egm-implementation-readiness",
+    "parentID": "ses_dcc6e9932ffe61huOOFpwN5i0h",
+    "title": "Brainstorm readiness"
+  },
+  "ses_dcc6cd707ffejFqla8D426ZYVp": {
+    "agent": "egm-comprehension",
+    "parentID": "ses_dcc6e9932ffe61huOOFpwN5i0h",
+    "title": "Brainstorm comprehension"
+  },
+  "ses_dcc6cd708ffcZ3W567PLzHH925": {
+    "agent": "egm-zoom-out",
+    "parentID": "ses_dcc6e9932ffe61huOOFpwN5i0h",
+    "title": "Brainstorm zoom out"
+  },
+  "ses_dcc6cd708ffd3gwYChjmD708wN": {
+    "agent": "egm-codebase-details",
+    "parentID": "ses_dcc6e9932ffe61huOOFpwN5i0h",
+    "title": "Brainstorm codebase fit"
+  },
+  "ses_dcc6cd70afferVU2uiEleuME0X": {
+    "agent": "egm-design",
+    "parentID": "ses_dcc6e9932ffe61huOOFpwN5i0h",
+    "title": "Brainstorm design critique"
+  },
+  "ses_dcc6e9932ffe61huOOFpwN5i0h": {
+    "agent": "egm",
+    "parentID": null,
+    "title": "Overdue reminders in lendr"
+  }
+}

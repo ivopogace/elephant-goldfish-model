@@ -1,0 +1,13 @@
+diff --git a/adapters/opencode/install.py b/adapters/opencode/install.py
+index b7e58a9..7484397 100644
+--- a/adapters/opencode/install.py
++++ b/adapters/opencode/install.py
+@@ -12,7 +12,7 @@ import shutil
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+ HOST_VERSION = "1.18.29"
+-V2_HOST_VERSION = "2.2.6"
++V2_HOST_VERSION = "2.4.3"
+ REVIEWERS = (
+     "codebase_details", "comprehension", "design_critic",
+     "implementation_readiness", "inventive_catalyst", "structural", "style", "zoom_out",

@@ -1,0 +1,26 @@
+{
+  "workflow": "brainstorm",
+  "status": "chat-turn-limit",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "opencode": "opencode v2.4.2",
+  "started": 1796160682.1232188,
+  "finished": 1796160975.0971968,
+  "session": "ses_dcc7b0770ffeC77y2LrR2CcHk5",
+  "gate_dwell": 6,
+  "cancel_first_gate": false,
+  "install": "<SCRATCH>/live2/install-2.4.2",
+  "operator": "script",
+  "human_wait_seconds": 0,
+  "agent": "egm",
+  "inject": false,
+  "long_design": false,
+  "link_agents_md": false,
+  "link_other_file": false,
+  "without_guard": false,
+  "preapprove_writes": false,
+  "record_tui": false,
+  "expected_artifacts": [
+    "concepts_brief.md"
+  ],
+  "target": null
+}

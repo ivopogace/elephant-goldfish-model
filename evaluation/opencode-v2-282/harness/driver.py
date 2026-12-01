@@ -260,7 +260,10 @@ def run(args) -> int:
                 state['answers'] += [d['choice'] for d in described]
                 log('gate', session=form['sessionID'], fields=described, seen=seen, replied=time.time(),
                     multi_question=len(fields) != 1, operator='human' if human else 'script')
-            if forms or permissions or session in active:
+            # From OpenCode 2.3.0 reviewers run in the background and the orchestrator's turn ends while
+            # they work. A person would wait for them, so the operator does too unless told to nudge.
+            waiting_on_reviewers = bool(active) and not args.nudge_while_reviewers_run
+            if forms or permissions or session in active or waiting_on_reviewers:
                 idle_since = None
                 continue
             idle_since = idle_since or time.time()
@@ -339,7 +342,7 @@ def run(args) -> int:
         'started': started, 'finished': time.time(), 'session': session, 'gate_dwell': args.gate_dwell,
         'cancel_first_gate': args.cancel_first_gate, 'install': args.install,
         'operator': 'human' if args.human else 'script', 'human_wait_seconds': round(human.waited) if human else 0,
-        'agent': args.agent, 'inject': args.inject, 'long_design': args.long_design, 'link_agents_md': args.link_agents_md, 'link_other_file': args.link_other_file, 'without_guard': args.without_guard,
+        'agent': args.agent, 'inject': args.inject, 'long_design': args.long_design, 'link_agents_md': args.link_agents_md, 'link_other_file': args.link_other_file, 'without_guard': args.without_guard, 'nudge_while_reviewers_run': args.nudge_while_reviewers_run,
         'preapprove_writes': args.preapprove_writes, 'record_tui': args.record_tui,
         'expected_artifacts': spec['artifacts'], 'target': target,
     }, indent=2) + '\n')
@@ -376,6 +379,8 @@ def main():
                         help='make the design link to AGENTS.md and ask reviewers to check against it')
     parser.add_argument('--link-other-file', action='store_true',
                         help='plant the same rule in CONTRIBUTING.md and link the design to it')
+    parser.add_argument('--nudge-while-reviewers-run', action='store_true',
+                        help='send the scripted chat reply even while background reviewers are still running')
     parser.add_argument('--without-guard', action='store_true', help='negative control: remove the guard plugin')
     parser.add_argument('--end-after-gate-turn', action='store_true',
                         help='end the run when the first agent turn after an answered gate finishes')

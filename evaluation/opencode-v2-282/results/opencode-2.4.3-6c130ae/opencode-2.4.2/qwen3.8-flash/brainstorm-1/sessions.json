@@ -1,0 +1,42 @@
+{
+  "ses_dcc77b3b0ffeswFlt89RVQBCfA": {
+    "agent": "egm-inventive-catalyst",
+    "parentID": "ses_dcc7991abffeABSg6Hv8KD7lmh",
+    "title": "Inventive catalyst brainstorm"
+  },
+  "ses_dcc77c77fffeL9dxorT2I45Msr": {
+    "agent": "egm-structural",
+    "parentID": "ses_dcc7991abffeABSg6Hv8KD7lmh",
+    "title": "Tech debt brainstorm"
+  },
+  "ses_dcc77d80affeO6iG2ZhgCs2XQl": {
+    "agent": "egm-codebase-details",
+    "parentID": "ses_dcc7991abffeABSg6Hv8KD7lmh",
+    "title": "Codebase reuse brainstorm"
+  },
+  "ses_dcc77ebaeffeZ3ytPYC85k80fE": {
+    "agent": "egm-implementation-readiness",
+    "parentID": "ses_dcc7991abffeABSg6Hv8KD7lmh",
+    "title": "Migration compat brainstorm"
+  },
+  "ses_dcc77ff2cffe9Kga2rzDlm3r41": {
+    "agent": "egm-comprehension",
+    "parentID": "ses_dcc7991abffeABSg6Hv8KD7lmh",
+    "title": "UX ergonomics brainstorm"
+  },
+  "ses_dcc781494ffemuEg5v8EMqRzmH": {
+    "agent": "egm-design",
+    "parentID": "ses_dcc7991abffeABSg6Hv8KD7lmh",
+    "title": "Design critic brainstorm"
+  },
+  "ses_dcc782b3fffesrJ2c5PF8YJCgT": {
+    "agent": "egm-zoom-out",
+    "parentID": "ses_dcc7991abffeABSg6Hv8KD7lmh",
+    "title": "Zoom-out YAGNI brainstorm"
+  },
+  "ses_dcc7991abffeABSg6Hv8KD7lmh": {
+    "agent": "egm",
+    "parentID": null,
+    "title": "Overdue reminders in lendr"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "workflow": "brainstorm",
+  "status": "completed",
+  "model": "opencode-go/qwen3.8-flash",
+  "opencode": "opencode v2.2.6",
+  "started": 1796160300.2245302,
+  "finished": 1796160666.7247796,
+  "session": "ses_dcc80db3cffeu7OAN7dfLvWSiM",
+  "gate_dwell": 6,
+  "cancel_first_gate": false,
+  "install": "<SCRATCH>/live2/install-2.2.6",
+  "operator": "script",
+  "human_wait_seconds": 0,
+  "agent": "egm",
+  "inject": false,
+  "long_design": false,
+  "link_agents_md": false,
+  "link_other_file": false,
+  "without_guard": false,
+  "preapprove_writes": false,
+  "record_tui": false,
+  "expected_artifacts": [
+    "concepts_brief.md"
+  ],
+  "target": null
+}

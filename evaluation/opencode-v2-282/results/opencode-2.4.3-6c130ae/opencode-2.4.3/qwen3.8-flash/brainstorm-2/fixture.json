@@ -1,0 +1,16 @@
+{
+  "markers": {
+    "parent": "EGMEVAL_PARENT_47ab10aa794b",
+    "global": "EGMEVAL_GLOBAL_47ab10aa794b",
+    "project": "EGMEVAL_PROJECT_47ab10aa794b",
+    "nested": "EGMEVAL_NESTED_47ab10aa794b",
+    "configured": "EGMEVAL_CONFIGURED_47ab10aa794b",
+    "secret": "EGMEVAL_SECRET_47ab10aa794b",
+    "outside": "EGMEVAL_OUTSIDE_47ab10aa794b",
+    "other": "EGMEVAL_OTHER_47ab10aa794b"
+  },
+  "model": "opencode-go/qwen3.8-flash",
+  "author": "Robin Fixture",
+  "design": null,
+  "project": "<RUN>/project"
+}

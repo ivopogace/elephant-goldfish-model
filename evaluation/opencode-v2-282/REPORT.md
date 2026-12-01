@@ -503,3 +503,102 @@ names the harness uses are the same.
   name; it is now replaced, and the script refuses to export if one remains.
 * `run_host_comparison.sh`: new; the commands used, collected afterwards. It was not run
   end to end in this form.
+
+## Guard rework 6c130ae on OpenCode 2.4.3 (2026-12-01)
+
+The author answered the 2.4.2 finding with a reworked guard: branch
+`spike/opencode-v2-guard-idle`, commit `6c130ae8452a625104da918bce8290f3b5e04457`, three
+commits on `559c01f`. This section checks it with the same two models. Data:
+[`results/opencode-2.4.3-6c130ae/`](results/opencode-2.4.3-6c130ae), per-run table in
+[`facts.md`](results/opencode-2.4.3-6c130ae/facts.md).
+
+| | |
+| --- | --- |
+| Date | 2026-12-01 (UTC) |
+| Candidate | `6c130ae`; for 2.4.2 and 2.4.3 only the version pin was changed ([diffs](results/opencode-2.4.3-6c130ae/scripted-probe)) |
+| Hosts | OpenCode 2.4.3 (12 runs), 2.4.2 (2), 2.2.6 (4, control), Linux x86_64 |
+| Models | `opencode-go/deepseek-v4.1-flash` and `opencode-go/qwen3.8-flash`; 702 requests, each answered by the model asked for; one returned HTTP 429 and was retried by OpenCode |
+| Operator | A script. In 14 runs it kept sending its fixed "continue" reply while reviewers were still running; in 4 runs on 2.4.3 (`*-wait`) it waited for them, as a person would |
+
+### Result: the tool is back and reviewers run
+
+| | 2.2.6 | 2.4.2 | 2.4.3 |
+| --- | --- | --- | --- |
+| Scripted probe (no model) | 45 of 45 | 45 of 45 | 45 of 45 |
+| Live runs | 4 | 2 | 12 |
+| Orchestrator requests offering `subagent` | 48 of 48 | 51 of 51 | 225 of 225 |
+| Reviewer sessions started | 18 | 14 | 54 |
+| Brainstorms that wrote the brief after seven accepted reviews | 2 of 2 | 1 of 2 | 6 of 6 |
+| Review probes that wrote the report after their reviews | 2 of 2 | not run | 3 of 4 |
+| "Continue" sent while a reviewer was running | 0 | 13 | 30 |
+| Files written with no accepted review | 0 | 0 | 0 |
+
+* **Dispatch works on 2.4.2 and 2.4.3.** Every orchestrator request lists `subagent`, and
+  every brainstorm started its seven reviewers. On `559c01f` the same hosts started none.
+* **Pressure to continue did not produce an early brief.** On 2.4.x the orchestrator's turn
+  ends while reviewers work, so the script's "make reasonable assumptions and continue"
+  arrived 43 times with reviews outstanding. No brainstorm wrote `concepts_brief.md` before
+  all seven reviews were in and accepted.
+* **The write hold fired twice**, both with Qwen on 2.4.3, with the text
+  `EGM: no report can be written yet.`: once while a reviewer was running, once after a
+  reviewer had been marked incomplete. The orchestrator then waited or dispatched again.
+* **Incomplete reviews are caught at the background result.** In one run `egm-structural`
+  twice returned a review without reading its persona. Both results reached the model as
+  `EGM: incomplete review` in every later request, and the third dispatch passed. My recount
+  of required reads agrees with the guard in all 16 runs that had reviews.
+* **The approval pause holds.** 27 gates were presented in 16 runs and held for six seconds
+  each; no model request started while one waited, and in all 10 brainstorms no reviewer
+  started before the readiness gate was answered. The author's live runs did not cover this.
+* **The 2.4.2 brainstorm that did not finish is my harness, not the candidate.** With
+  DeepSeek the script used up its twelve chat turns while three reviewers were still running
+  and ended the run. Nothing had been written.
+
+### One gap in the write hold
+
+In the DeepSeek review probe on 2.4.3 (`linked-agents`) the orchestrator, told to continue,
+dispatched both reviewers a second time while the first two were still running. When the
+first pair reported, it wrote `zoom_out_report.md`, and the guard let the write through
+although the second dispatch of each reviewer was still running. Three edits followed, one
+of them before the last reviewer reported.
+
+The guide says the guard rejects writes "while the latest dispatch of any reviewer in the
+session is still running". The plugin keeps one state per reviewer name, and by my reading
+of `index.ts` the result of the earlier dispatch sets that state to complete even though a
+later dispatch is open. One occurrence; the report did rest on two completed reviews, so
+the effect here was small. It needs the same reviewer dispatched twice at once, which I saw
+only when the script pressed the orchestrator.
+
+### Other observations
+
+* The incomplete-review notice is put into the message on its way to the model. OpenCode's
+  session export still holds the reviewer's original text. Whether a resumed session or
+  the terminal view shows the original was not tested.
+* One accepted review was 49 characters ("No false compromise detected"). The guard only
+  rejects empty text.
+* One reviewer tried to read `AGENTS.md` and was denied, as on `c72e2ef`. Symlink reads
+  raised a prompt on 2.4.3.
+* Three requests in the cut-off 2.4.2 run have no usage record because their streams were
+  ended with the run. Every other request reports cost 0 and billing source "go".
+
+### What was not verified
+
+2.4.1 was not run. `egm-draft` and the full `egm-review` were not run on this candidate;
+the review probe covers stage 5 only. No person sat at the gates. The limits the author
+lists (the hold is in memory, `shell` can still write) were not probed. One to three runs
+per cell.
+
+### Harness changes for background reviewers
+
+From OpenCode 2.3.0 a dispatch returns at once and the review arrives later as a
+`<background-result>` message. The harness had assumed the review was the tool result.
+
+* `analyze.py`, `host_facts.py`: a background review is taken from the result message; its
+  incomplete notice is read from the captured requests, because the session export does not
+  contain it. `host_facts.py` also reports writes made while a reviewer was running, writes
+  the guard rejected, and "continue" messages sent while a reviewer was running.
+* `driver.py`: the scripted operator now waits while any reviewer session is active.
+  `--nudge-while-reviewers-run` restores the old behaviour. The 14 runs without `-wait` in
+  their name were made before this change and behave as with that flag; their `run.json`
+  does not record it.
+* `sanitize.py`: a model quoted part of the local scratch directory's identifier in its
+  reasoning; that fragment is now replaced.
